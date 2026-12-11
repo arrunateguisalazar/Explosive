@@ -69,7 +69,7 @@ window.MARCAS = {
       historiaTitulo:"Hecho en Lima, pieza por pieza",
       historiaTexto:"Cada prenda se corta y confecciona en talleres de Lima, en tiradas cortas. Así cuidamos el calce, la tela y el acabado, y cada colección se mantiene limitada.",
       dropTitulo:"Drop 01",
-      dropTexto:"Polo negro oversize con estampado en espalda. Tirada corta: cuando se agota una talla, no se repone.",
+      dropTexto:"Algodón pesado, calce oversize y el corazón en la espalda. Únase a la lista por WhatsApp y sea de los primeros en elegir su talla el día del lanzamiento.",
       dropFecha:"2026-12-20T20:00:00-05:00",
       pasos:[["Arme su bolsa","Elija modelo, color y talla."],["Envíe el pedido por WhatsApp","El detalle sale escrito solo. Le confirmamos stock y costo de envío."],["Reciba y pague","En Lima paga contraentrega. A provincia se envía por agencia con un adelanto."]],
       faq:[["¿Cómo pago en Lima?","Contraentrega: paga al recibir su pedido. Según la zona, podemos pedirle por adelantado el costo del delivery (desde S/ 10) para asegurar el envío."],["¿Hacen envíos a provincia?","Sí, por agencia. Se paga una parte por adelantado y el saldo se coordina por WhatsApp."],["¿Cómo sé si hay stock?","Le confirmamos disponibilidad por WhatsApp antes de despachar."],["¿Puedo cambiar la talla?","Escríbanos por WhatsApp y coordinamos el cambio."]]
