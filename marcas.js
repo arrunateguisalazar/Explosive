@@ -28,19 +28,23 @@ const CATALOGO = [
     guia:{S:"Cintura 28 a 30 · largo 103 cm",M:"Cintura 32 a 34 · largo 105 cm",L:"Cintura 36 a 38 · largo 107 cm",XL:"Cintura 40 a 42 · largo 109 cm"},
     colores: PANTS.map(c => ({ id:c[0], n:c[1], hex:c[2], familia:c[3], contraste:c[4],
       fotos:[`img/${c[0]}-worn.jpg`,`img/${c[0]}-flat.jpg`], agotado: c[0]==="verde-hoja" })) },
-  { id:"corazon", nombre:"Polo corazón espinado", categoria:"Polos", precio:59.9, etiqueta:"Drop 01",
-    desc:"Negro, pesado y oversize. En la espalda, el corazón con púas y la frase que da nombre a la colección.",
+  { id:"corazon", nombre:"Polo negro corazón", categoria:"Polos", precio:59.9, etiqueta:"Drop 01",
+    desc:"Negro, pesado y oversize. En la espalda, el corazón con espinas y el logo gótico.",
     tallas:["S","M","L","XL"], guia:{S:"Pecho 104 cm",M:"Pecho 110 cm",L:"Pecho 116 cm",XL:"Pecho 122 cm"},
     colores:[{ id:"negro", n:"Negro", hex:"#141414", fotos:["img/polo-corazon.jpg","img/hero.jpg"] }] },
-  { id:"logo", nombre:"Polo logo gótico", categoria:"Polos", precio:59.9, etiqueta:"Básico",
+  { id:"logo", nombre:"Polo negro logo", categoria:"Polos", precio:59.9, etiqueta:"Básico",
     desc:"El logo gótico al pecho, en gris metal sobre negro. Algodón grueso, calce oversize.",
     tallas:["S","M","L","XL"], guia:{S:"Pecho 104 cm",M:"Pecho 110 cm",L:"Pecho 116 cm",XL:"Pecho 122 cm"},
-    colores:[{ id:"negro", n:"Negro", hex:"#141414", fotos:["img/polo-logo.jpg","img/street.jpg"] }] }
+    colores:[{ id:"negro", n:"Negro", hex:"#141414", fotos:["img/polo-logo.jpg","img/street.jpg"] }] },
+  { id:"llamas", nombre:"Polo blanco corazón azul", categoria:"Polos", precio:59.9, etiqueta:"Nuevo",
+    desc:"Blanco oversize. Corazón azul al pecho y en la espalda el estampado completo: The pain of yesterday is the strength of today.",
+    tallas:["S","M","L","XL"], guia:{S:"Pecho 104 cm",M:"Pecho 110 cm",L:"Pecho 116 cm",XL:"Pecho 122 cm"},
+    colores:[{ id:"blanco", n:"Blanco", hex:"#f4f4f2", fotos:["img/polo-llamas-espalda.jpg","img/polo-llamas-frente.jpg"] }] }
 ];
 
 const MEDIOS = {
   portada:"img/hero.jpg", video:"img/hero.mp4", poster:"img/hero-poster.jpg",
-  calle:"img/street.jpg", percha:"img/rack.jpg", detalle:"img/corte.jpg", campana:"img/cover.jpg"
+  calle:"img/street.jpg", grupo:"img/grupo.jpg", percha:"img/rack.jpg", detalle:"img/corte.jpg", campana:"img/cover.jpg"
 };
 
 window.MARCAS = {
@@ -50,12 +54,13 @@ window.MARCAS = {
     fuentes:{ logo:"UnifrakturCook", titulos:"Archivo", texto:"Inter",
       google:"family=UnifrakturCook:wght@700&family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600" },
     colores:{ oscuro:"#0b0b0c", claro:"#f2efea", acento:"#e0554f", acentoTinta:"#ffffff" },
-    moneda:"S/", whatsapp:"51900000000", ejemplo:true,
-    redes:[{ n:"Instagram", u:"https://www.instagram.com/explosivepe/" },{ n:"TikTok", u:"https://www.tiktok.com/@explosive_peru" }],
+    moneda:"S/", whatsapp:"51922934836", ejemplo:true,
+    ui:{ ejemplo:"Precios de polos, stock y fecha del drop por confirmar." },
+    redes:[{ n:"Instagram", u:"https://www.instagram.com/explosivepe/", icono:"instagram", usuario:"@explosivepe" },{ n:"TikTok", u:"https://www.tiktok.com/@explosive_peru", icono:"tiktok", usuario:"@explosive_peru" }],
     medios:MEDIOS,
     oferta:{ productos:["pant"], cantidad:5, total:100, texto:"5 pants x S/ 100" },
     textos:{
-      anuncio:["5 pants x S/ 100","Drop 01 · Corazón espinado","Hecho en Lima","Tallas S a XL","Pedidos por WhatsApp"],
+      anuncio:["5 pants x S/ 100","Drop 01","Pago contraentrega en Lima","Envíos a provincia","Pedidos por WhatsApp"],
       heroKicker:"Drop 01 · Temporada verano",
       heroTitulo:"Ropa que se nota",
       heroBajada:"Pantalones de corte recto en doce colores y polos oversize de edición limitada. Diseñados y confeccionados en Lima.",
@@ -63,11 +68,11 @@ window.MARCAS = {
       coleccionTexto:"El Comfort pant en toda su gama. Elija el tono, la talla y arme su pack de cinco.",
       historiaTitulo:"Hecho en Lima, pieza por pieza",
       historiaTexto:"Cada prenda se corta y confecciona en talleres de Lima, en tiradas cortas. Así cuidamos el calce, la tela y el acabado, y cada drop se mantiene limitado.",
-      dropTitulo:"Corazón espinado",
+      dropTitulo:"Drop 01",
       dropTexto:"Polo negro oversize con estampado en espalda. Tirada corta: cuando se agota una talla, no se repone.",
       dropFecha:"2026-12-20T20:00:00-05:00",
-      pasos:[["Arme su bolsa","Elija modelo, color y talla."],["Envíe el pedido","Por WhatsApp, con el detalle escrito automáticamente."],["Pague y reciba","Confirmamos stock y coordinamos la entrega."]],
-      faq:[["¿Hacen envíos a provincia?","Sí. Coordinamos el envío por agencia una vez confirmado el pago."],["¿Cómo sé si hay stock?","Le confirmamos disponibilidad por WhatsApp antes de cobrar."],["¿Puedo cambiar la talla?","Sí, dentro de los 7 días, con la prenda sin uso y con etiqueta."],["¿Qué medios de pago aceptan?","Yape, Plin, transferencia y efectivo contra entrega en Lima."]]
+      pasos:[["Arme su bolsa","Elija modelo, color y talla."],["Envíe el pedido por WhatsApp","El detalle sale escrito solo. Le confirmamos stock y costo de envío."],["Reciba y pague","En Lima paga contraentrega. A provincia se envía por agencia con un adelanto."]],
+      faq:[["¿Cómo pago en Lima?","Contraentrega: paga al recibir su pedido. Según la zona, podemos pedirle por adelantado el costo del delivery (desde S/ 10) para asegurar el envío."],["¿Hacen envíos a provincia?","Sí, por agencia. Se paga una parte por adelantado y el saldo se coordina por WhatsApp."],["¿Cómo sé si hay stock?","Le confirmamos disponibilidad por WhatsApp antes de despachar."],["¿Puedo cambiar la talla?","Escríbanos por WhatsApp y coordinamos el cambio."]]
     },
     productos:CATALOGO
   }

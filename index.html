@@ -122,8 +122,8 @@ section{position:relative}
 .col img{width:100%;height:115%;object-fit:cover}
 .col figcaption{position:absolute;left:12px;bottom:10px;color:#fff;font-size:12px;font-weight:600;text-shadow:0 1px 8px #000}
 .c1{grid-column:1/8;aspect-ratio:3/4.4}.c2{grid-column:8/13;aspect-ratio:3/4;margin-top:40%!important}
-.c3{grid-column:2/13;aspect-ratio:16/11}.c4{grid-column:1/7;aspect-ratio:3/4.4}.c5{grid-column:7/12;aspect-ratio:3/4;margin-top:30%!important}
-@media (min-width:960px){.c1{grid-column:1/6}.c2{grid-column:7/11;margin-top:18%!important}.c3{grid-column:3/13}.c4{grid-column:1/5}.c5{grid-column:6/10;margin-top:10%!important}}
+.c3{grid-column:1/13;aspect-ratio:1/1}.c4{grid-column:1/7;aspect-ratio:3/4.4}.c5{grid-column:7/12;aspect-ratio:3/4;margin-top:30%!important}
+@media (min-width:960px){.c1{grid-column:1/6}.c2{grid-column:7/11;margin-top:18%!important}.c3{grid-column:3/13;aspect-ratio:16/10}.c4{grid-column:1/5}.c5{grid-column:6/10;margin-top:10%!important}}
 
 /* oferta: cintas gigantes */
 .offer{padding-block:clamp(70px,10vw,130px);overflow:hidden}
@@ -158,6 +158,19 @@ footer{padding-block:30px calc(28px + env(safe-area-inset-bottom,0px));overflow:
 .ft2 [data-redes]{display:flex;gap:18px}
 .note{margin:16px 0 0;color:var(--mute);font-size:13px}
 
+/* redes */
+.social{padding-block:clamp(70px,9vw,120px);border-top:1px solid var(--line)}
+.social h2{margin:16px 0 28px;font:900 clamp(56px,12vw,170px)/.84 var(--f-tit);font-stretch:62%;text-transform:uppercase}
+.soc{display:grid;gap:10px}
+@media (min-width:760px){.soc{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.soc .red{justify-content:space-between;padding:20px 22px;border:1px solid var(--line);border-radius:14px;font:800 clamp(20px,2.4vw,28px)/1 var(--f-tit);font-stretch:85%;transition:background .3s,color .3s,border-color .3s}
+.soc .red svg{width:30px;height:30px;order:2}
+.soc .red:hover{background:var(--claro);color:var(--oscuro);border-color:var(--claro)}
+.soc .red:last-child{background:#25d366;color:#05230f;border-color:#25d366}
+.ft2 .red span,#menu .ft .red span{display:none}
+.wa-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:55;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 12px 30px -8px #000c;transform:scale(0);transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.wa-fab.on{transform:scale(1)}.wa-fab svg{width:28px;height:28px;fill:currentColor}
+.modal .wa-fab{transform:scale(0)}
 /* cursor */
 #cur{position:fixed;left:0;top:0;z-index:150;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;display:none;place-items:center;font:700 11px var(--f-tit);text-transform:uppercase;letter-spacing:.06em;color:#000;transition:width .25s,height .25s,margin .25s}
 #cur.big{width:74px;height:74px;margin:-37px 0 0 -37px;mix-blend-mode:normal;background:var(--acento);color:#fff}
@@ -213,10 +226,10 @@ footer{padding-block:30px calc(28px + env(safe-area-inset-bottom,0px));overflow:
     <span class="lbl">Lookbook · Drop 01</span>
     <p class="quote" id="quote" data-t="historiaTexto"></p>
     <div class="col">
-      <figure class="c1"><img data-m="calle" data-speed=".12" alt="Polo logo gótico con pantalón gris en la calle" loading="lazy"><figcaption>Polo logo gótico · Comfort pant gris</figcaption></figure>
-      <figure class="c2"><img data-m="portada" data-speed=".2" alt="Polo corazón espinado de espaldas" loading="lazy"><figcaption>Corazón espinado</figcaption></figure>
-      <figure class="c3"><img data-m="percha" data-speed=".08" alt="Percha con polos de colores" loading="lazy"><figcaption>La colección completa</figcaption></figure>
-      <figure class="c4"><img data-m="campana" data-speed=".15" alt="Comfort pant de campaña" loading="lazy"><figcaption>Comfort pant</figcaption></figure>
+      <figure class="c1"><img data-m="calle" data-speed=".12" alt="Polo negro logo con pantalón gris en la calle" loading="lazy"><figcaption>Polo negro logo · Comfort pant gris</figcaption></figure>
+      <figure class="c2"><img data-m="portada" data-speed=".2" alt="Polo negro corazón de espaldas" loading="lazy"><figcaption>Polo negro corazón</figcaption></figure>
+      <figure class="c3"><img data-m="grupo" data-speed=".08" alt="Grupo con polos negros Explosive de noche junto a una camioneta" loading="lazy"><figcaption>Explosive · Lima de noche</figcaption></figure>
+      <figure class="c4"><img src="img/polo-llamas-espalda.jpg" data-speed=".15" alt="Polo blanco corazón azul, espalda" loading="lazy"><figcaption>Polo blanco corazón azul</figcaption></figure>
       <figure class="c5"><img src="img/vino-worn.jpg" data-speed=".22" alt="Comfort pant vino" loading="lazy"><figcaption>Vino</figcaption></figure>
     </div>
   </div></section>
@@ -235,6 +248,12 @@ footer{padding-block:30px calc(28px + env(safe-area-inset-bottom,0px));overflow:
     </div></div>
   </section>
 
+  <section class="gut social" aria-labelledby="so-h"><div class="wrap">
+    <span class="lbl">Comunidad</span>
+    <h2 id="so-h" class="sp">Síganos</h2>
+    <div class="soc" data-redes="wa" data-full="1"></div>
+  </div></section>
+
   <section class="gut"><div class="wrap how">
     <div><h3>Cómo comprar</h3><ol data-pasos></ol></div>
     <div><h3>Preguntas</h3><div data-faq></div></div>
@@ -247,6 +266,7 @@ footer{padding-block:30px calc(28px + env(safe-area-inset-bottom,0px));overflow:
   <p class="note" data-ejemplo></p>
 </div></footer>
 <div id="cur" aria-hidden="true"></div>
+<a class="wa-fab" id="wafab" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="wap"/></svg></a>
 
 <script src="marcas.js"></script>
 <script src="vendor/gsap.min.js"></script>
@@ -313,6 +333,11 @@ const run=bw.map(([t,c])=>`<span class="${c}">${esc(t)}</span>`).join('');$('#b1
 
 // cita: palabras
 const q=$('#quote');q.innerHTML=q.textContent.split(' ').map(w=>`<span class="wd">${esc(w)}</span>`).join(' ');
+
+// botón flotante de WhatsApp tras la portada
+$('#wafab').href=`https://wa.me/${M.whatsapp}?text=${encodeURIComponent('Hola '+M.nombre+', quisiera hacer una consulta.')}`;
+{const wp=$('.soc .red:last-child path');if(wp)$('#wap').setAttribute('d',wp.getAttribute('d'))}
+new IntersectionObserver(([e])=>$('#wafab').classList.toggle('on',!e.isIntersecting)).observe($('#hero'));
 
 /* ---- menú ---- */
 const menu=$('#menu'),mb=$('#mb');
