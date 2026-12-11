@@ -186,7 +186,7 @@ footer{padding-block:30px calc(28px + env(safe-area-inset-bottom,0px));overflow:
 
 <div id="menu" role="dialog" aria-modal="true" aria-label="Menú">
   <div class="top"><span class="logo" data-logo></span><button class="hb" type="button" id="mx">Cerrar</button></div>
-  <nav><a href="#drop"><span>Drop 01</span></a><a href="#colores"><span>Colores</span></a><a href="#tienda"><span>Tienda</span></a><a href="#lookbook"><span>Lookbook</span></a><a href="#pack"><span>Pack x 5</span></a></nav>
+  <nav><a href="#drop"><span>Lanzamiento</span></a><a href="#colores"><span>Colores</span></a><a href="#tienda"><span>Tienda</span></a><a href="#lookbook"><span>Lookbook</span></a><a href="#pack"><span>Pack x 5</span></a></nav>
   <div class="ft"><span data-t="ciudad"></span><span data-redes></span></div>
 </div>
 
@@ -203,7 +203,7 @@ footer{padding-block:30px calc(28px + env(safe-area-inset-bottom,0px));overflow:
 
   <section class="gut" id="drop"><div class="wrap drop">
     <figure class="dfig" data-cur="Ver"><img id="dimg" alt="" loading="lazy">
-      <svg class="seal" viewBox="0 0 122 122" aria-hidden="true"><circle class="o" cx="61" cy="61" r="61"/><circle class="i" cx="61" cy="61" r="30"/><path class="st" d="M61 44l4.2 12.8H78l-10.4 7.6 4 12.6L61 69.2 50.4 77l4-12.6L44 56.8h12.8z"/><defs><path id="cp" d="M61,61 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><g><text><textPath href="#cp" textLength="280" lengthAdjust="spacing">Drop 01 · Edición limitada · Lima ·</textPath></text></g></svg>
+      <svg class="seal" viewBox="0 0 122 122" aria-hidden="true"><circle class="o" cx="61" cy="61" r="61"/><circle class="i" cx="61" cy="61" r="30"/><path class="st" d="M61 44l4.2 12.8H78l-10.4 7.6 4 12.6L61 69.2 50.4 77l4-12.6L44 56.8h12.8z"/><defs><path id="cp" d="M61,61 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><g><text><textPath href="#cp" textLength="280" lengthAdjust="spacing">Edición limitada · Hecho en Lima ·</textPath></text></g></svg>
     </figure>
     <div>
       <span class="lbl">Próximo lanzamiento</span>
@@ -223,7 +223,7 @@ footer{padding-block:30px calc(28px + env(safe-area-inset-bottom,0px));overflow:
   </div></section>
 
   <section class="gut look" id="lookbook"><div class="wrap">
-    <span class="lbl">Lookbook · Drop 01</span>
+    <span class="lbl">Lookbook</span>
     <p class="quote" id="quote" data-t="historiaTexto"></p>
     <div class="col">
       <figure class="c1"><img data-m="calle" data-speed=".12" alt="Polo negro logo con pantalón gris en la calle" loading="lazy"><figcaption>Polo negro logo · Comfort pant gris</figcaption></figure>
@@ -285,10 +285,10 @@ const lum=h=>{const n=parseInt(h.slice(1),16),f=v=>(v/=255)<=.03928?v/12.92:((v+
 const ink=h=>lum(h)>.36?'#111':'#fff';
 
 /* ---- contenido ---- */
-const dp=M.productos.find(p=>/drop/i.test(p.etiqueta||''))||M.productos[1]||main;
+const dp=M.productos.find(p=>p.drop)||M.productos[1]||main;
 $('#dimg').src=src(dp.colores[0].fotos[0]);$('#dimg').alt=dp.nombre;
 $('#dbuy').onclick=()=>T.open(dp.id,0);$('.dfig').onclick=()=>T.open(dp.id,0);
-$('#lista').href=`https://wa.me/${M.whatsapp}?text=${encodeURIComponent(`Hola ${M.nombre}, quiero entrar a la lista de acceso del ${dp.etiqueta||'próximo drop'}.`)}`;
+$('#lista').href=`https://wa.me/${M.whatsapp}?text=${encodeURIComponent(`Hola ${M.nombre}, quiero entrar a la lista de acceso del próximo lanzamiento.`)}`;
 countdown($('#timer'),M.textos.dropFecha);
 
 // galería horizontal: intro + un panel por color
@@ -328,7 +328,7 @@ $('#szp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('#padd').onclick=e=>{T.addMany(slots.map(i=>({pid:main.id,ci:i,sz:psz,q:1})),e.currentTarget);slots=[];rp();setTimeout(T.showBag,450)};rp();
 
 // cintas
-const bw=[[o?o.texto:M.nombre,''],[M.textos.dropTitulo,'o'],['Hecho en Lima','a'],[M.textos.anuncio[3]||M.nombre,'o']];
+const bw=[[o?o.texto:M.nombre,''],[M.textos.anuncio[4]||M.nombre,'o'],['Hecho en Lima','a'],[M.textos.anuncio[3]||M.nombre,'o']];
 const run=bw.map(([t,c])=>`<span class="${c}">${esc(t)}</span>`).join('');$('#b1').innerHTML=run+run;$('#b2').innerHTML=[...bw].reverse().map(([t,c])=>`<span class="${c==='o'?'':'o'}">${esc(t)}</span>`).join('').repeat(2);
 
 // cita: palabras
