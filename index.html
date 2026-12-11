@@ -70,6 +70,11 @@ section{position:relative}
 @media (prefers-reduced-motion:no-preference){.seal g{animation:spin 14s linear infinite;transform-origin:61px 61px}@keyframes spin{to{transform:rotate(1turn)}}}
 .drop h2{margin:18px 0 0;font:900 clamp(56px,13vw,150px)/.84 var(--f-tit);font-stretch:62%;text-transform:uppercase}
 .drop p{color:var(--mute);font-size:17px;max-width:42ch}
+.perks{list-style:none;margin:26px 0;padding:0;display:grid;gap:10px}
+.perks li{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:start;padding:18px;border:1px solid var(--line);border-radius:12px;background:#ffffff06}
+.perks i{grid-row:span 2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--acento);color:#fff;font:900 20px/1 var(--f-tit);font-style:normal}
+.perks b{font:800 20px/1.1 var(--f-tit);font-stretch:85%;text-transform:uppercase}
+.perks span{color:var(--mute);font-size:15px}
 .timer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:28px 0}
 .timer span{display:grid;justify-items:center;gap:6px;padding:16px 4px;border:1px solid var(--line);border-radius:10px;background:#ffffff06}
 .timer b{font:900 clamp(38px,7vw,72px)/1 var(--f-tit);font-stretch:62%;font-variant-numeric:tabular-nums}
@@ -186,7 +191,7 @@ footer{padding-block:30px calc(28px + env(safe-area-inset-bottom,0px));overflow:
 
 <div id="menu" role="dialog" aria-modal="true" aria-label="Menú">
   <div class="top"><span class="logo" data-logo></span><button class="hb" type="button" id="mx">Cerrar</button></div>
-  <nav><a href="#drop"><span>Lanzamiento</span></a><a href="#colores"><span>Colores</span></a><a href="#tienda"><span>Tienda</span></a><a href="#lookbook"><span>Lookbook</span></a><a href="#pack"><span>Pack x 5</span></a></nav>
+  <nav><a href="#club"><span>Club</span></a><a href="#colores"><span>Colores</span></a><a href="#tienda"><span>Tienda</span></a><a href="#lookbook"><span>Lookbook</span></a><a href="#pack"><span>Pack x 5</span></a></nav>
   <div class="ft"><span data-t="ciudad"></span><span data-redes></span></div>
 </div>
 
@@ -201,16 +206,16 @@ footer{padding-block:30px calc(28px + env(safe-area-inset-bottom,0px));overflow:
 
   <div class="tick" data-anuncio></div>
 
-  <section class="gut" id="drop"><div class="wrap drop">
+  <section class="gut" id="club"><div class="wrap drop">
     <figure class="dfig" data-cur="Ver"><img id="dimg" alt="" loading="lazy">
-      <svg class="seal" viewBox="0 0 122 122" aria-hidden="true"><circle class="o" cx="61" cy="61" r="61"/><circle class="i" cx="61" cy="61" r="30"/><path class="st" d="M61 44l4.2 12.8H78l-10.4 7.6 4 12.6L61 69.2 50.4 77l4-12.6L44 56.8h12.8z"/><defs><path id="cp" d="M61,61 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><g><text><textPath href="#cp" textLength="280" lengthAdjust="spacing">Edición limitada · Hecho en Lima ·</textPath></text></g></svg>
+      <svg class="seal" viewBox="0 0 122 122" aria-hidden="true"><circle class="o" cx="61" cy="61" r="61"/><circle class="i" cx="61" cy="61" r="30"/><path class="st" d="M61 44l4.2 12.8H78l-10.4 7.6 4 12.6L61 69.2 50.4 77l4-12.6L44 56.8h12.8z"/><defs><path id="cp" d="M61,61 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><g><text><textPath href="#cp" textLength="280" lengthAdjust="spacing">Club Explosive · Hecho en Lima ·</textPath></text></g></svg>
     </figure>
     <div>
-      <span class="lbl">Próximo lanzamiento</span>
-      <h2 class="sp" data-t="dropTitulo"></h2>
-      <div class="timer" id="timer"></div>
-      <p data-t="dropTexto"></p>
-      <div class="cta"><a class="b b-acc" id="lista" target="_blank" rel="noopener">Unirme a la lista por WhatsApp</a><button class="b b-line" type="button" id="dbuy">Reservar talla</button></div>
+      <span class="lbl">Programa de fidelidad</span>
+      <h2 class="sp">Club Explosive</h2>
+      <p>Únase gratis por WhatsApp y obtenga beneficios cada vez que compra.</p>
+      <ol class="perks" id="perks"></ol>
+      <div class="cta"><a class="b b-acc" id="lista" target="_blank" rel="noopener">Unirme al club por WhatsApp</a></div>
     </div>
   </div></section>
 
@@ -287,9 +292,9 @@ const ink=h=>lum(h)>.36?'#111':'#fff';
 /* ---- contenido ---- */
 const dp=M.productos.find(p=>p.drop)||M.productos[1]||main;
 $('#dimg').src=src(dp.colores[0].fotos[0]);$('#dimg').alt=dp.nombre;
-$('#dbuy').onclick=()=>T.open(dp.id,0);$('.dfig').onclick=()=>T.open(dp.id,0);
-$('#lista').href=`https://wa.me/${M.whatsapp}?text=${encodeURIComponent(`Hola ${M.nombre}, quiero entrar a la lista de acceso del próximo lanzamiento.`)}`;
-countdown($('#timer'),M.textos.dropFecha);
+$('.dfig').onclick=()=>T.open(dp.id,0);
+$('#lista').href=`https://wa.me/${M.whatsapp}?text=${encodeURIComponent(`Hola ${M.nombre}, quiero unirme al Club Explosive.`)}`;
+$('#perks').innerHTML=(M.club||[]).map((c,i)=>`<li><i>${i+1}</i><b>${esc(c[0])}</b><span>${esc(c[1])}</span></li>`).join('');
 
 // galería horizontal: intro + un panel por color
 $('#track').innerHTML=`<div class="hp intro"><span class="lbl">${esc(main.nombre)} · ${esc(main.precioTexto||money(main.precio))}</span><div style="align-self:center"><h2 data-t2>${esc(M.textos.coleccionTitulo)}</h2><p style="margin-top:18px">${esc(M.textos.coleccionTexto)}</p></div><span class="hint"><i></i>Deslice para ver los ${C.length} colores</span></div>`+
@@ -386,7 +391,7 @@ else{
   // titulares por líneas
   $$('.sp').forEach(h=>{const s=new SplitText(h,{type:'lines',linesClass:'line',mask:'lines'});G.from(s.lines,{yPercent:105,duration:1,stagger:.08,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 85%'}})});
   G.from('.dfig',{clipPath:'inset(30% 30% 30% 30% round 6px)',scale:1.1,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'.dfig',start:'top 80%'}});
-  G.from('#timer span',{y:30,opacity:0,stagger:.08,duration:.7,ease:'power3.out',scrollTrigger:{trigger:'#timer',start:'top 90%'}});
+  G.from('#perks li',{y:30,opacity:0,stagger:.1,duration:.7,ease:'power3.out',scrollTrigger:{trigger:'#perks',start:'top 88%'}});
 
   // galería horizontal fijada
   const track=$('#track');
